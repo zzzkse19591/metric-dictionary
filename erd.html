@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상담 만족도 ERD</title>
+<style>
+  :root { --bg:#fff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --line:#3d444d; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui, "Malgun Gothic", sans-serif; line-height:1.6; }
+  main { max-width:960px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  p.sub { color:var(--muted); margin:0 0 20px; font-size:.9rem; }
+  .diagram { overflow-x:auto; border:1px solid var(--line); border-radius:8px; padding:12px; }
+  table { border-collapse:collapse; width:100%; margin-top:8px; font-size:.95rem; }
+  th, td { border-bottom:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  code { font-size:.9em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>상담 만족도 ERD</h1>
+  <p class="sub">키 컬럼과 상담 만족도(CSAT)에 쓰는 컬럼만 표시. 선은 실제 데이터 값이 이어지는지 조회해서 확인한 관계만 그림.</p>
+
+  <div class="diagram">
+<pre class="mermaid">
+erDiagram
+    customers ||--o{ support_tickets : "customer_id"
+    agents ||--o{ support_tickets : "agent_id"
+    support_tickets ||--o| csat_survey : "ticket_id"
+    customers ||--o{ csat_survey : "customer_id"
+
+    csat_survey {
+        VARCHAR survey_id PK
+        VARCHAR ticket_id FK "UNIQUE"
+        VARCHAR customer_id FK
+        DATE survey_date
+        INTEGER csat "1~5"
+    }
+    support_tickets {
+        VARCHAR ticket_id PK
+        VARCHAR customer_id FK
+        VARCHAR agent_id FK
+    }
+    agents {
+        VARCHAR agent_id PK
+    }
+    customers {
+        VARCHAR customer_id PK
+    }
+</pre>
+  </div>
+
+  <h2 style="font-size:1.1rem;margin-top:28px">테이블마다 한 행의 뜻</h2>
+  <table>
+    <tr><th>테이블</th><th>한 행</th><th>행 수</th></tr>
+    <tr><td><code>csat_survey</code></td><td>설문 응답 1건. 문의 1건에 대해 고객이 남긴 만족도 점수(<code>csat</code>, 1~5)와 응답일.</td><td>9,687</td></tr>
+    <tr><td><code>support_tickets</code></td><td>고객 문의 1건. 누가 문의했고 어느 상담원이 맡았는지.</td><td>32,789</td></tr>
+    <tr><td><code>agents</code></td><td>상담원 1명.</td><td>120</td></tr>
+    <tr><td><code>customers</code></td><td>고객 1명.</td><td>50,000</td></tr>
+  </table>
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+  const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? "dark" : "default" });
+</script>
+</body>
+</html>

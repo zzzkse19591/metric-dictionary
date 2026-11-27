@@ -1,0 +1,29 @@
+{
+  "id": "revenue_per_customer",
+  "name": "고객당 매출",
+  "purpose": "월간 보고서에서 그 달 월말 유지 고객 한 명당 청구한 금액이 얼마인지",
+  "kind": "derived",
+  "unit": "원",
+  "inputs": { "a": "monthly_billing_total", "b": "month_end_retained_customers" },
+  "formula": "a / b",
+  "elements": {
+    "numerator": "월 청구 합계 (monthly_billing_total 정의서를 가져다 쓴다)",
+    "denominator": "월말 유지 고객 수 (month_end_retained_customers 정의서를 가져다 쓴다)",
+    "period": "월 단위 (두 입력 정의서를 따른다)",
+    "filter": "두 입력 정의서를 따른다",
+    "exclusion": "두 입력 정의서를 따른다",
+    "min_sample": { "value": null, "reason": "두 입력 정의서를 따른다" }
+  },
+  "rejected": [
+    {
+      "name": "분모를 그 달에 청구가 있는 고객 수로 한 것",
+      "reason": "그 달 중간에 해지한 고객까지 분모에 센다"
+    },
+    {
+      "name": "분모를 가입 고객 전체 수로 한 것",
+      "reason": "이미 해지해 청구가 없는 고객까지 분모에 들어가 고객당 금액이 낮게 나온다"
+    }
+  ],
+  "unanswerable": "청구한 금액을 실제로 받았는지(수납)",
+  "decision": null
+}

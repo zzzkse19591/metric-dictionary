@@ -1,0 +1,13 @@
+{
+  "headline": [
+    "active_customer_rate",
+    "month_end_retained_customers",
+    "revenue_per_customer"
+  ],
+  "trends": [
+    "month_end_retained_customers",
+    "new_customers",
+    "monthly_billing_total",
+    "support_csat_rate"
+  ]
+}
