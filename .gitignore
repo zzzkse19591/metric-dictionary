@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .env
 .env.*
+
+# 로컬 데이터 (CSV 원본 · 빌드한 SQLite)
+/csv/
+telco.db*
